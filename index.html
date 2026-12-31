@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex,nofollow">
+<title>the only</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="stage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="brush.woff2?v=15" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="hand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="scene.css?v=20">
+</head>
+<body>
+<section id="countdown" aria-label="北京时间，2027 年 1 月 1 日零点倒计时">
+  <div id="clockFace" hidden>
+    <time datetime="2027-01-01T00:00:00+08:00">2027.1.1 <i aria-hidden="true"></i> 00:00</time>
+    <div id="digits" role="timer" aria-live="off">
+      <div class="flap" data-unit="时" aria-hidden="true"></div>
+      <div class="flap" data-unit="分" aria-hidden="true"></div>
+      <div class="flap" data-unit="秒" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+<main id="show" data-mode="ticket" hidden inert>
+  <picture id="landscape">
+    <source media="(min-aspect-ratio: 4/5)" srcset="night-wide.webp?v=15">
+    <img id="nocturne" src="night.webp?v=15" alt="" fetchpriority="low">
+  </picture>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div id="letters" hidden aria-hidden="true"></div>
+  <div id="day">
+    <img id="painting" hidden src="river.webp?v=15" alt="">
+    <img id="moon" alt="" draggable="false">
+    <div id="hints" aria-hidden="true">把河灯送进月亮里</div>
+    <canvas id="ink" aria-hidden="true"></canvas>
+  </div>
+  <canvas id="wash" aria-hidden="true" hidden></canvas>
+  <canvas id="nova" aria-hidden="true"></canvas>
+  <div id="desk">
+    <div id="entry">
+      <picture>
+        <source media="(min-aspect-ratio: 4/5)" srcset="daylight-wide.webp?v=17">
+        <img id="gate" alt="" src="daylight.webp?v=17" fetchpriority="high">
+      </picture>
+      <canvas id="glints" aria-hidden="true" hidden></canvas>
+    </div>
+    <canvas id="post" aria-hidden="true"></canvas>
+    <button id="tear" aria-label="特别放映。1月1日 00:00，10 排 14 座，票价 2 分钟。沿虚线撕下副券，或轻点检票。" disabled></button>
+    <button id="envelope" aria-label="轻轻上滑，或点按抽出信纸。" hidden></button>
+    <button id="light" aria-label="按住拖动光束，或静候光线扫过纸面。" hidden></button>
+    <div id="guide" aria-hidden="true"></div>
+  </div>
+  <button id="last" hidden aria-label="把河灯送进月亮里。可以拖动或点按。">
+    <svg class="riverLamp" viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <radialGradient id="silk" cx=".48" cy=".58" r=".59">
+          <stop stop-color="#fffde0"/><stop offset=".26" stop-color="#fff2a7"/>
+          <stop offset=".6" stop-color="#ffbb53"/><stop offset="1" stop-color="#c16d2c"/>
+        </radialGradient>
+        <linearGradient id="brass" x2="1" y2="0">
+          <stop stop-color="#4f301f"/><stop offset=".31" stop-color="#bd8550"/>
+          <stop offset=".56" stop-color="#6f432c"/><stop offset="1" stop-color="#41291c"/>
+        </linearGradient>
+      </defs>
+      <path d="M16 73 Q48 69 84 73 L78 82 Q50 91 22 82Z" fill="#493423"/>
+      <path d="M13 73 Q50 68 87 73 Q56 86 13 73" fill="#e2a460" stroke="#644029" stroke-width="1.7"/>
+      <path d="M25 23L50 18 75 23 78 70Q50 79 22 70Z" fill="url(#silk)" stroke="#92502c" stroke-width="1.15"/>
+      <path d="M25 23L34 28 32 73 22 70ZM75 23L66 28 68 73 78 70Z" fill="#9a3b0d" opacity=".28"/>
+      <path d="M36 28L34 73M64 28L66 73" stroke="#985231" stroke-width="1" opacity=".58"/>
+      <path d="M24 22L50 17 76 22 66 29 34 29Z" fill="#ffd675" stroke="#734025" stroke-width="2"/>
+      <path d="M29 22L50 19 71 22 64 26 36 26Z" fill="#fff7c6"/>
+      <path d="M22 68Q50 76 78 68V73Q50 82 22 73Z" fill="url(#brass)"/>
+      <path d="M32 34H68M32 39H68M32 44H68M32 49H68M32 54H68M32 59H68M32 64H68" fill="none" stroke="#b86327" opacity=".17" stroke-width=".72"/>
+      <path class="flame" d="M51 61C39 61 44 50 50 41C50 49 60 53 55 59Q53 61 51 61Z" fill="#fffefa"/>
+    </svg>
+  </button>
+  <section id="black" aria-label="April 的纪念票根" hidden>
+    <img id="keepsake" alt="Happy New Year. for April only。2027.1.1 00:00。10 排 14 座，十月十四日，1014。" width="2160" height="3840" decoding="async">
+    <div id="souvenirActions">
+      <a id="saveTicket" href="April-1014.jpg?v=18" download="April-1014.jpg">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+        </svg>
+        保存票根
+      </a>
+      <span id="saveTip" role="status" hidden>也可以长按票根，存入相册</span>
+    </div>
+  </section>
+  <div id="status" role="status" class="sr"></div>
+</main>
+<script src="countdown.js?v=21"></script>
+<script src="ink.js?v=19"></script>
+<script src="daylight.js?v=17"></script>
+<script src="fire.js?v=15"></script>
+<script src="stationery.js?v=20"></script>
+<script src="writing.js?v=19"></script>
+<script src="score.js?v=15"></script>
+<script src="light.js?v=15"></script>
+<script src="play.js?v=20"></script>
+</body>
+</html>
